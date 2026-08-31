@@ -625,24 +625,35 @@ private static void deletePatient() {
 * Allocates a hospital bed to an inpatient.
 
 */
+/*
+* Allocates a hospital bed to an inpatient.
+*/
 private static void allocateBed() {
  
     System.out.println();
- 
-    System.out.println(
-            "===== ALLOCATE BED =====");
+    System.out.println("===== ALLOCATE BED =====");
  
  
+    /*
+     * Get the Patient ID.
+     * The ID cannot be empty.
+     */
     String patientId =
             Validation.getRequiredString(
                     scanner,
                     "Enter Patient ID: ");
  
  
+    /*
+     * Search for the patient.
+     */
     Patient patient =
             hospital.searchPatient(patientId);
  
  
+    /*
+     * Stop if the patient does not exist.
+     */
     if (patient == null) {
  
         System.out.println(
@@ -653,8 +664,8 @@ private static void allocateBed() {
  
  
     /*
-     * Only an Inpatient may receive
-     * a hospital bed.
+     * Only inpatients can be
+     * allocated hospital beds.
      */
     if (!(patient instanceof Inpatient)) {
  
@@ -666,7 +677,21 @@ private static void allocateBed() {
  
  
     /*
-     * Valid values are B01 to B20.
+     * Check whether the patient
+     * already has an allocated bed.
+     */
+    if (bedManager.patientHasBed(patientId)) {
+ 
+        System.out.println(
+                "Patient already has an allocated bed.");
+ 
+        return;
+    }
+ 
+ 
+    /*
+     * Get and validate the bed number.
+     * Valid bed numbers are B01 to B20.
      */
     String bedNumber =
             Validation.getValidBedNumber(
@@ -674,25 +699,30 @@ private static void allocateBed() {
                     "Enter Bed Number (B01 - B20): ");
  
  
+    /*
+     * Try to allocate the selected bed.
+     */
     boolean allocated =
             bedManager.allocateBed(
                     bedNumber,
                     patientId);
  
  
+    /*
+     * Display the result.
+     */
     if (allocated) {
  
         System.out.println(
                 "Bed allocated successfully.");
  
- 
     } else {
  
         System.out.println(
-                "Bed could not be allocated.");
+                "Bed could not be allocated. "
+                + "The bed may already be occupied.");
     }
 }
- 
  
 
 /*

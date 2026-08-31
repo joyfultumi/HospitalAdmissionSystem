@@ -99,6 +99,8 @@ public void displayBeds() {
 * Returns false if the bed does not exist
 * or is already occupied.
 */
+
+
 public boolean allocateBed(
         String bedNumber,
         String patientId) {
@@ -131,7 +133,7 @@ public boolean allocateBed(
     return false;
 }
 
-/*
+/*1
 
 * Releases a bed.
 
@@ -360,7 +362,7 @@ public boolean patientHasBed(String patientId) {
              column++) {
  
             if (occupiedBeds[row][column] != null
-&& occupiedBeds[row][column]
+                        && occupiedBeds[row][column]
                     .equalsIgnoreCase(patientId)) {
  
                 return true;
@@ -370,5 +372,7 @@ public boolean patientHasBed(String patientId) {
  
     return false;
 }
+
+
  
 }
