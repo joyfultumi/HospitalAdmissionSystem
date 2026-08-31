@@ -89,15 +89,13 @@ public class HospitalSystem {
  
         if (patients.isEmpty()) {
  
-            System.out.println(
-                    "No patients are currently registered.");
+            System.out.println("No patients are currently registered.");
  
             return;
         }
  
         System.out.println();
-        System.out.println(
-                "===== REGISTERED PATIENTS =====");
+        System.out.println("===== REGISTERED PATIENTS =====");
  
         for (Patient patient : patients) {
  
