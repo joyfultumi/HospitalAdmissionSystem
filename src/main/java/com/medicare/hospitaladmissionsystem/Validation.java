@@ -127,4 +127,31 @@ public class Validation {
                     "Invalid bed number. Enter B01 to B20.");
         }
     }
+    
+    /*
+* Only Y or N will be accepted.
+*/
+        public static String getYesNo(
+                Scanner scanner,
+                String message) {
+
+            while (true) {
+
+                System.out.print(message);
+
+                String answer =
+                        scanner.nextLine()
+                                .trim()
+                                .toUpperCase();
+
+                if (answer.equals("Y")
+                        || answer.equals("N")) {
+
+                    return answer;
+                }
+
+                System.out.println(
+                        "Invalid input. Please enter Y or N.");
+            }
+        }
 }

@@ -373,6 +373,58 @@ public boolean patientHasBed(String patientId) {
     return false;
 }
 
+/*
+* Releases the bed occupied
+* by a specific patient.
+*/
+    public boolean releaseBedByPatientId(String patientId) {
+ 
+        for (int row = 0;
+                row < occupiedBeds.length;
+                row++) {
 
+            for (int column = 0;
+                    column < occupiedBeds[row].length;
+                    column++) {
+
+                    if (occupiedBeds[row][column] != null
+                    && occupiedBeds[row][column]
+                                        .equalsIgnoreCase(patientId)) {
+
+                            occupiedBeds[row][column] = null;
+
+                            return true;
+                        }
+                    }
+                }
+
+            return false;
+    }
+    
+    /*
+* Checks whether a specific bed
+* is currently occupied.
+*/
+    public boolean isBedOccupied(String bedNumber) {
+
+        for (int row = 0;
+                row < beds.length;
+                row++) {
+
+            for (int column = 0;
+                    column < beds[row].length;
+                    column++) {
+
+                if (beds[row][column]
+                        .equalsIgnoreCase(bedNumber)) {
+
+                    return occupiedBeds[row][column]
+                            != null;
+                }
+            }
+        }
+
+        return false;
+    }
  
 }

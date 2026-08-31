@@ -406,141 +406,201 @@ private static void searchPatient() {
 * Updates an existing patient's details.
 */
 
+/*
+
+* Updates the details of an existing patient.
+
+*/
+
 private static void updatePatient() {
  
     System.out.println();
+
     System.out.println("===== UPDATE PATIENT =====");
  
  
+    /*
+
+     * Get the Patient ID.
+
+     */
+
     String patientId =
+
             Validation.getRequiredString(
+
                     scanner,
+
                     "Enter Patient ID: ");
  
  
+    /*
+
+     * Search for the patient.
+
+     */
+
     Patient patient =
+
             hospital.searchPatient(patientId);
  
  
+    /*
+
+     * Stop if the patient does not exist.
+
+     */
+
     if (patient == null) {
  
         System.out.println(
+
                 "Patient not found.");
  
         return;
+
     }
  
  
+    /*
+
+     * Display the patient's
+
+     * current information.
+
+     */
+
     System.out.println();
- 
+
     System.out.println(
+
             "Current patient details:");
  
     patient.displayDetails();
  
  
     System.out.println();
- 
+
     System.out.println(
+
             "Enter new patient details.");
  
  
+    /*
+
+     * Get the new values.
+
+     */
+
     String firstName =
+
             Validation.getRequiredString(
+
                     scanner,
+
                     "Enter First Name: ");
  
  
     String lastName =
+
             Validation.getRequiredString(
+
                     scanner,
+
                     "Enter Last Name: ");
  
  
     int age =
+
             Validation.getIntegerInRange(
+
                     scanner,
+
                     "Enter Age: ",
+
                     0,
+
                     120);
  
  
     String gender =
+
             Validation.getRequiredString(
+
                     scanner,
+
                     "Enter Gender: ");
  
  
     String medicalCondition =
+
             Validation.getRequiredString(
+
                     scanner,
+
                     "Enter Medical Condition: ");
  
  
-    System.out.println();
- 
-    System.out.println(
-            "Patient Category");
- 
-    System.out.println(
-            "1. INPATIENT");
- 
-    System.out.println(
-            "2. OUTPATIENT");
- 
-    System.out.println(
-            "3. EMERGENCY");
- 
- 
-    int categoryChoice =
-            Validation.getIntegerInRange(
-                    scanner,
-                    "Select Category: ",
-                    1,
-                    3);
+    /*
+
+     * Update the common patient details.
+
+     */
+
+    patient.setFirstName(firstName);
+
+    patient.setLastName(lastName);
+
+    patient.setAge(age);
+
+    patient.setGender(gender);
+
+    patient.setMedicalCondition(
+
+            medicalCondition);
  
  
-    PatientCategory category;
+    /*
+
+     * If the patient is an inpatient,
+
+     * also allow the ward number
+
+     * to be updated.
+
+     */
+
+    if (patient instanceof Inpatient) {
+ 
+        Inpatient inpatient =
+
+                (Inpatient) patient;
  
  
-    if (categoryChoice == 1) {
- 
-        category =
-                PatientCategory.INPATIENT;
- 
- 
-    } else if (categoryChoice == 2) {
- 
-        category =
-                PatientCategory.OUTPATIENT;
+        String wardNumber =
+
+                Validation.getRequiredString(
+
+                        scanner,
+
+                        "Enter Ward Number: ");
  
  
-    } else {
- 
-        category =
-                PatientCategory.EMERGENCY;
+        inpatient.setWardNumber(
+
+                wardNumber);
+
     }
  
  
-    patient.setFirstName(firstName);
- 
-    patient.setLastName(lastName);
- 
-    patient.setAge(age);
- 
-    patient.setGender(gender);
- 
-    patient.setMedicalCondition(
-            medicalCondition);
- 
-    patient.setCategory(category);
- 
- 
     System.out.println();
  
     System.out.println(
+
             "Patient details updated successfully.");
+
 }
+ 
 
 
 /*
@@ -550,21 +610,28 @@ private static void updatePatient() {
 private static void deletePatient() {
  
     System.out.println();
- 
-    System.out.println(
-            "===== DELETE PATIENT =====");
+    System.out.println("===== DELETE PATIENT =====");
  
  
+    /*
+     * Get and validate the Patient ID.
+     */
     String patientId =
             Validation.getRequiredString(
                     scanner,
                     "Enter Patient ID: ");
  
  
+    /*
+     * Search for the patient.
+     */
     Patient patient =
             hospital.searchPatient(patientId);
  
  
+    /*
+     * Stop if the patient does not exist.
+     */
     if (patient == null) {
  
         System.out.println(
@@ -574,25 +641,40 @@ private static void deletePatient() {
     }
  
  
+    /*
+     * Display the patient before deletion.
+     */
     System.out.println();
- 
     System.out.println(
             "Patient to be deleted:");
- 
  
     patient.displayDetails();
  
  
-    System.out.print(
-            "Are you sure you want to delete this patient? (Y/N): ");
- 
- 
+    /*
+     * Ask the user to confirm.
+     * Only Y or N is accepted.
+     */
     String answer =
-            scanner.nextLine();
+            Validation.getYesNo(
+                    scanner,
+                    "Are you sure you want to delete "
+                    + "this patient? (Y/N): ");
  
  
     if (answer.equalsIgnoreCase("Y")) {
  
+        /*
+         * Release the patient's bed
+         * if they currently have one.
+         */
+        bedManager.releaseBedByPatientId(
+                patientId);
+ 
+ 
+        /*
+         * Delete the patient.
+         */
         boolean deleted =
                 hospital.deletePatient(
                         patientId);
@@ -603,13 +685,11 @@ private static void deletePatient() {
             System.out.println(
                     "Patient deleted successfully.");
  
- 
         } else {
  
             System.out.println(
                     "Patient could not be deleted.");
         }
- 
  
     } else {
  
@@ -617,7 +697,6 @@ private static void deletePatient() {
                 "Deletion cancelled.");
     }
 }
-
 /*
 
 /*
@@ -728,35 +807,40 @@ private static void allocateBed() {
 /*
 * Releases an occupied hospital bed.
 */
- private static void releaseBed() {
- 
-    System.out.println();
- 
-    System.out.println(
-            "===== RELEASE BED =====");
- 
- 
-    String bedNumber =
-            Validation.getValidBedNumber(
-                    scanner,
-                    "Enter Bed Number (B01 - B20): ");
- 
- 
-    boolean released =
-            bedManager.releaseBed(
-                    bedNumber);
- 
- 
-    if (released) {
- 
-        System.out.println(
-                "Bed released successfully.");
- 
- 
-    } else {
- 
-        System.out.println(
-                "Bed could not be released.");
-    }
-}   
+
+    private static void releaseBed() {
+
+        System.out.println();
+        System.out.println("===== RELEASE BED =====");
+
+
+        /*
+         * Get and validate the bed number.
+         * Only B01 to B20 are accepted.
+         */
+        String bedNumber =
+                Validation.getValidBedNumber(
+                        scanner,
+                        "Enter Bed Number (B01 - B20): ");
+
+
+        /*
+         * Try to release the bed.
+         */
+        boolean released =
+                bedManager.releaseBed(
+                        bedNumber);
+
+
+        if (released) {
+
+            System.out.println(
+                    "Bed released successfully.");
+
+        } else {
+
+            System.out.println(
+                    "Bed is already available.");
+        }
+    } 
 }
