@@ -19,12 +19,12 @@ public class ReportManager {
      * Displays a summary of the
      * hospital information.
      */
-    public void displayHospitalReport(
+    public void displayBedOccupancyReport(
             HospitalSystem hospital,
             BedManager bedManager) {
  
         System.out.println();
-        System.out.println("===== HOSPITAL REPORT =====");
+        System.out.println("===== BED OCCUPANCY REPORT =====");
  
  
         System.out.println(
@@ -257,5 +257,52 @@ public class ReportManager {
                 }
             }
         }
+    }
+    
+    /*
+    * Displays a complete report
+    * of all registered patients.
+    */
+    public void displayPatientReport(
+            HospitalSystem hospital) {
+
+        System.out.println();
+        System.out.println(
+                "===== PATIENT REPORT =====");
+
+
+        ArrayList<Patient> patients =
+                hospital.getPatients();
+
+
+        /*
+         * Check if there are
+         * any registered patients.
+         */
+        if (patients.isEmpty()) {
+
+            System.out.println(
+                    "No patients are registered.");
+
+            return;
+        }
+
+
+        /*
+         * Display every patient's details.
+         */
+        for (Patient patient : patients) {
+
+            patient.displayDetails();
+        }
+
+
+        /*
+         * Display the total number
+         * of registered patients.
+         */
+        System.out.println(
+                "Total Registered Patients: "
+                + patients.size());
     }
 }

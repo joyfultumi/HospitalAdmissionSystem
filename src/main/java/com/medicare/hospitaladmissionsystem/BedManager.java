@@ -100,36 +100,68 @@ public void displayBeds() {
 * or is already occupied.
 */
 
-
 public boolean allocateBed(
         String bedNumber,
         String patientId) {
  
-    for (int row = 0; row < beds.length; row++) {
+    /*
+     * A patient cannot have
+     * more than one bed.
+     */
+    if (patientHasBed(patientId)) {
+ 
+        return false;
+    }
+ 
+ 
+    /*
+     * Search for the requested bed.
+     */
+    for (int row = 0;
+            row < beds.length;
+            row++) {
  
         for (int column = 0;
-             column < beds[row].length;
-             column++) {
+                column < beds[row].length;
+                column++) {
  
-            // Find the requested bed.
+ 
+            /*
+             * Check if this is
+             * the requested bed.
+             */
             if (beds[row][column]
-                    .equalsIgnoreCase(bedNumber)) {
+                    .equalsIgnoreCase(
+                            bedNumber)) {
  
-                // Check if the bed is already occupied.
-                if (occupiedBeds[row][column] != null) {
+ 
+                /*
+                 * The bed is already occupied.
+                 */
+                if (occupiedBeds[row][column]
+                        != null) {
  
                     return false;
                 }
  
-                // Store the patient's ID in this position.
-                occupiedBeds[row][column] = patientId;
+ 
+                /*
+                 * Allocate the bed
+                 * to the patient.
+                 */
+                occupiedBeds[row][column] =
+                        patientId;
+ 
  
                 return true;
             }
         }
     }
  
-    // Bed number was not found.
+ 
+    /*
+     * Bed number was not found.
+     */
     return false;
 }
 

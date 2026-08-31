@@ -77,14 +77,22 @@ public class HospitalAdmissionSystem {
                      
                 case "11":
 
-                    reportManager.displayHospitalReport(
+                    reportManager.displayPatientReport(
+                            hospital);
+
+                    break;
+
+
+                case "12":
+
+                    reportManager.displayBedOccupancyReport(
                             hospital,
                             bedManager);
 
                     break;
 
 
-                case "12":
+                case "13":
 
                     reportManager.displayPatientsByLastName(
                             hospital);
@@ -92,7 +100,7 @@ public class HospitalAdmissionSystem {
                     break;
 
 
-                case "13":
+                case "14":
 
                     reportManager.displayPatientsById(
                             hospital);
@@ -130,9 +138,10 @@ public class HospitalAdmissionSystem {
         System.out.println("8. Release Bed");
         System.out.println("9. Display Available Beds");
         System.out.println("10. Display Occupied Beds");
-        System.out.println("11. Hospital Report");
-        System.out.println("12. Sort Patients by Last Name");
-        System.out.println("13. Sort Patients by ID");
+        System.out.println("11. Patient Report");
+        System.out.println("12. Bed Occupancy Report");
+        System.out.println("13. Sort Patients by Last Name");
+        System.out.println("14. Sort Patients by ID");
         System.out.println("0. Exit");
         System.out.println("======================================");
         System.out.print("Select an option: ");
@@ -412,195 +421,225 @@ private static void searchPatient() {
 
 */
 
-private static void updatePatient() {
- 
-    System.out.println();
+/*
 
-    System.out.println("===== UPDATE PATIENT =====");
- 
- 
-    /*
+* Updates the details of an existing patient.
 
-     * Get the Patient ID.
+*/
 
-     */
+    private static void updatePatient() {
 
-    String patientId =
+        System.out.println();
 
-            Validation.getRequiredString(
+        System.out.println("===== UPDATE PATIENT =====");
 
-                    scanner,
 
-                    "Enter Patient ID: ");
- 
- 
-    /*
+        /*
 
-     * Search for the patient.
+         * Get and validate the Patient ID.
 
-     */
+         */
 
-    Patient patient =
-
-            hospital.searchPatient(patientId);
- 
- 
-    /*
-
-     * Stop if the patient does not exist.
-
-     */
-
-    if (patient == null) {
- 
-        System.out.println(
-
-                "Patient not found.");
- 
-        return;
-
-    }
- 
- 
-    /*
-
-     * Display the patient's
-
-     * current information.
-
-     */
-
-    System.out.println();
-
-    System.out.println(
-
-            "Current patient details:");
- 
-    patient.displayDetails();
- 
- 
-    System.out.println();
-
-    System.out.println(
-
-            "Enter new patient details.");
- 
- 
-    /*
-
-     * Get the new values.
-
-     */
-
-    String firstName =
-
-            Validation.getRequiredString(
-
-                    scanner,
-
-                    "Enter First Name: ");
- 
- 
-    String lastName =
-
-            Validation.getRequiredString(
-
-                    scanner,
-
-                    "Enter Last Name: ");
- 
- 
-    int age =
-
-            Validation.getIntegerInRange(
-
-                    scanner,
-
-                    "Enter Age: ",
-
-                    0,
-
-                    120);
- 
- 
-    String gender =
-
-            Validation.getRequiredString(
-
-                    scanner,
-
-                    "Enter Gender: ");
- 
- 
-    String medicalCondition =
-
-            Validation.getRequiredString(
-
-                    scanner,
-
-                    "Enter Medical Condition: ");
- 
- 
-    /*
-
-     * Update the common patient details.
-
-     */
-
-    patient.setFirstName(firstName);
-
-    patient.setLastName(lastName);
-
-    patient.setAge(age);
-
-    patient.setGender(gender);
-
-    patient.setMedicalCondition(
-
-            medicalCondition);
- 
- 
-    /*
-
-     * If the patient is an inpatient,
-
-     * also allow the ward number
-
-     * to be updated.
-
-     */
-
-    if (patient instanceof Inpatient) {
- 
-        Inpatient inpatient =
-
-                (Inpatient) patient;
- 
- 
-        String wardNumber =
+        String patientId =
 
                 Validation.getRequiredString(
 
                         scanner,
 
-                        "Enter Ward Number: ");
- 
- 
-        inpatient.setWardNumber(
+                        "Enter Patient ID: ");
 
-                wardNumber);
+
+        /*
+
+         * Search for the patient.
+
+         */
+
+        Patient patient =
+
+                hospital.searchPatient(patientId);
+
+
+        /*
+
+         * Stop if the patient does not exist.
+
+         */
+
+        if (patient == null) {
+
+            System.out.println(
+
+                    "Patient not found.");
+
+            return;
+
+        }
+
+
+        /*
+
+         * Display the patient's
+
+         * current information.
+
+         */
+
+        System.out.println();
+
+        System.out.println(
+
+                "Current patient details:");
+
+        patient.displayDetails();
+
+
+        System.out.println();
+
+        System.out.println(
+
+                "Enter new patient details.");
+
+
+        /*
+
+         * Get and validate the new
+
+         * patient information.
+
+         */
+
+        String firstName =
+
+                Validation.getRequiredString(
+
+                        scanner,
+
+                        "Enter First Name: ");
+
+
+        String lastName =
+
+                Validation.getRequiredString(
+
+                        scanner,
+
+                        "Enter Last Name: ");
+
+
+        int age =
+
+                Validation.getIntegerInRange(
+
+                        scanner,
+
+                        "Enter Age: ",
+
+                        0,
+
+                        120);
+
+
+        String gender =
+
+                Validation.getRequiredString(
+
+                        scanner,
+
+                        "Enter Gender: ");
+
+
+        String medicalCondition =
+
+                Validation.getRequiredString(
+
+                        scanner,
+
+                        "Enter Medical Condition: ");
+
+
+        /*
+
+         * HospitalSystem performs
+
+         * the actual patient update.
+
+         */
+
+        boolean updated =
+
+                hospital.updatePatient(
+
+                        patientId,
+
+                        firstName,
+
+                        lastName,
+
+                        age,
+
+                        gender,
+
+                        medicalCondition);
+
+
+        /*
+
+         * Inpatients have an additional
+
+         * ward number that can be updated.
+
+         */
+
+        if (patient instanceof Inpatient) {
+
+            Inpatient inpatient =
+
+                    (Inpatient) patient;
+
+
+            String wardNumber =
+
+                    Validation.getRequiredString(
+
+                            scanner,
+
+                            "Enter Ward Number: ");
+
+
+            inpatient.setWardNumber(
+
+                    wardNumber);
+
+        }
+
+
+        /*
+
+         * Display the result.
+
+         */
+
+        if (updated) {
+
+            System.out.println();
+
+            System.out.println(
+
+                    "Patient details updated successfully.");
+
+        } else {
+
+            System.out.println();
+
+            System.out.println(
+
+                    "Patient could not be updated.");
+
+        }
 
     }
- 
- 
-    System.out.println();
- 
-    System.out.println(
 
-            "Patient details updated successfully.");
-
-}
- 
 
 
 /*

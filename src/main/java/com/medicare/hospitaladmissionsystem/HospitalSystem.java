@@ -122,4 +122,72 @@ public class HospitalSystem {
  
         return patients;
     }
+    
+    /*
+
+    * Updates the details of an existing patient.
+
+    */
+
+    public boolean updatePatient(
+
+            String patientId,
+
+            String firstName,
+
+            String lastName,
+
+            int age,
+
+            String gender,
+
+            String medicalCondition) {
+
+        /*
+
+         * Search for the patient first.
+
+         */
+
+        Patient patient =
+
+                searchPatient(patientId);
+
+
+        /*
+
+         * Stop if the patient does not exist.
+
+         */
+
+        if (patient == null) {
+
+            return false;
+
+        }
+
+
+        /*
+
+         * Update the patient details.
+
+         */
+
+        patient.setFirstName(firstName);
+
+        patient.setLastName(lastName);
+
+        patient.setAge(age);
+
+        patient.setGender(gender);
+
+        patient.setMedicalCondition(
+
+                medicalCondition);
+
+
+        return true;
+
+    }
+ 
 }
